@@ -1,0 +1,9 @@
+#!/bin/bash
+# Blocks commits that contain the API key or anything shaped like one.
+added=$(git diff --cached -U0 | grep '^+' | grep -v '^+++')
+if [ -s ~/.soloist-key ] && grep -qF -- "$(tr -d '[:space:]' < ~/.soloist-key)" <<< "$added"; then
+    echo "Blocked: your Soloist API key is in this commit."; exit 1
+fi
+if grep -oE '[A-Za-z0-9_-]{30,}' <<< "$added" | grep '[0-9]' | grep -q '[A-Za-z]'; then
+    echo "Blocked: something in this commit looks like an API key."; exit 1
+fi

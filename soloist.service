@@ -1,0 +1,15 @@
+[Unit]
+Description=Soloist player
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=pipewire.service pipewire-pulse.service wireplumber.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=%h/.local/lib/soloist/soloist.sh
+Restart=always
+RestartSec=10
+# Updates happen at start, so restart every two weeks.
+RuntimeMaxSec=14d
+
+[Install]
+WantedBy=default.target

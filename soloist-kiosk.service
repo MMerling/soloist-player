@@ -1,0 +1,12 @@
+[Unit]
+Description=Soloist touchscreen page
+StartLimitIntervalSec=0
+
+[Service]
+Environment=XCURSOR_SIZE=0 OZONE_PLATFORM=wayland
+ExecStart=/usr/bin/cage -- /usr/bin/chromium --kiosk --touch-events=enabled --noerrdialogs --disable-infobars --check-for-update-interval=31536000 --overscroll-history-navigation=0 file://%h/.local/lib/soloist/index.html
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

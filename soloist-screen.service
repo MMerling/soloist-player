@@ -1,0 +1,11 @@
+[Unit]
+Description=Soloist screen on/off
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/lib/soloist/screen.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

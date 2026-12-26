@@ -1,0 +1,5 @@
+.soloist-key
+*.key
+.env
+*.tar.gz
+pi-check-output.txt

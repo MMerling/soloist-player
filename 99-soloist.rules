@@ -1,0 +1,4 @@
+# Let the video group turn the screen on and off
+ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/bl_power", RUN+="/bin/chmod 664 /sys/class/backlight/%k/bl_power"
+# Ignore the HDMI remote-control input, which would show a mouse pointer
+ACTION=="add|change", KERNEL=="event*", ATTRS{name}=="vc4-hdmi", ENV{LIBINPUT_IGNORE_DEVICE}="1"
