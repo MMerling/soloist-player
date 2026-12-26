@@ -96,3 +96,7 @@ Run this once per clone to block commits that contain an API key:
 ```bash
 git config core.hooksPath .githooks
 ```
+
+## License
+
+[MIT](LICENSE). This covers the files here, not Soloist itself.
