@@ -38,9 +38,10 @@ if [ ! -x "$BIN" ]; then
     sleep 60; exit 1
 fi
 
-"$BIN" --device-name "$DEVICE_NAME" --api-key "$(cat "$KEY_FILE")" \
-    --data-dir "$HOME/.local/share/soloist" --cache-dir "$HOME/.cache/soloist" \
-    --ws 127.0.0.1:9090
+# Hand over the key through stdin, so it never shows in the process list.
+"$BIN" setup-api-key < "$KEY_FILE" > /dev/null || echo "Soloist did not accept the API key."
+
+"$BIN" --device-name "$DEVICE_NAME" --ws 127.0.0.1:9090
 code=$?
 
 # Expired: update now, or wait 10 minutes so we don't hammer the download server.

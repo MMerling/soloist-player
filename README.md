@@ -26,7 +26,8 @@ file. It doesn't remove parts you leave out; to turn one off:
 systemctl --user disable --now soloist-kiosk
 ```
 
-The API key is stored in `~/.soloist-key` on the Pi, never in this repo.
+The API key is stored in `~/.soloist-key` on the Pi, and in Soloist's own data
+folder. It's never in this repo or on a command line.
 Change the speaker name at the top of `soloist.sh`.
 
 ## Once per new Pi
@@ -43,8 +44,6 @@ Change the speaker name at the top of `soloist.sh`.
 ```bash
 journalctl --user -u soloist -u soloist-kiosk -u soloist-screen -n 50
 ```
-
-`ps` and `systemctl status` can show the API key, so don't share their output.
 
 ## Updates
 
