@@ -2,7 +2,7 @@
 # Updates Soloist when needed, then runs it. Started by soloist.service.
 set -u
 
-DEVICE_NAME="living room"
+DEVICE_NAME=$(cat "$HOME/.soloist-name" 2>/dev/null)
 URL="https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz"
 BIN="$HOME/.local/bin/soloist"
 KEY_FILE="$HOME/.soloist-key"
@@ -41,7 +41,7 @@ fi
 # Hand over the key through stdin, so it never shows in the process list.
 "$BIN" setup-api-key < "$KEY_FILE" > /dev/null || echo "Soloist did not accept the API key."
 
-"$BIN" --device-name "$DEVICE_NAME" --ws 127.0.0.1:9090
+"$BIN" --device-name "${DEVICE_NAME:-$(hostname)}" --ws 127.0.0.1:9090
 code=$?
 
 # Expired: update now, or wait 10 minutes so we don't hammer the download server.

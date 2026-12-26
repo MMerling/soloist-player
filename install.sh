@@ -14,6 +14,12 @@ done
 wants() { [[ " $parts " == *" $1 "* ]]; }
 parts="$*"
 
+if wants screen && ! compgen -G "/sys/class/backlight/*/bl_power" > /dev/null; then
+    echo "This screen's backlight can't be controlled, so skipping screen on/off."
+    parts="${parts//screen/}"
+    [ -n "${parts// /}" ] || exit 1
+fi
+
 ME=$(id -un)
 LIB="$HOME/.local/lib/soloist"
 UNITS="$HOME/.config/systemd/user"
@@ -48,6 +54,11 @@ if wants player && [ ! -s "$HOME/.soloist-key" ]; then
     (umask 077; printf '%s\n' "$key" > "$HOME/.soloist-key")
 fi
 
+if wants player && [ ! -s "$HOME/.soloist-name" ]; then
+    read -rp "Speaker name to show in Spotify [$(hostname)]: " name
+    printf '%s\n' "${name:-$(hostname)}" > "$HOME/.soloist-name"
+fi
+
 reboot=no
 for g in "${groups[@]}"; do
     id -nG "$ME" | grep -qw "$g" || { sudo usermod -aG "$g" "$ME"; reboot=yes; }
@@ -70,6 +81,6 @@ systemctl --user enable "${services[@]}"
 systemctl --user restart "${services[@]}"
 
 echo
-echo "Installed: $parts"
+echo "Installed: ${services[*]}"
 if [ $reboot = yes ]; then echo "Reboot now: sudo reboot"; fi
 echo "Check with: systemctl --user is-active ${services[*]}"
